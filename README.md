@@ -297,7 +297,9 @@ New-PowershellScriptShortcut -Path .\ChangePassword.PS1 -Admin -LinkFilename 'Ke
 Das zu verbindende Netzlaufwerk muss zum Zeitpunkt der Erstellung des Scripts, welches über Save-NetDriveRefresh erstellt wird, verbunden sein.
 
 ```Powershell
-# erzeugt eine PS1-Datei mit dem Wiederherstellungsscript
+# erzeugt eine PS1-Datei mit dem Netzlaufwerkiederherstellungsscript
+# vorher Verzeichnis auswählen wo die RefreshNetDrive.PS1 gespeichert werden soll (C:\Delapro oder %userprofile%)
+# ohne Adminrechte aufrufen
 Save-NetDriveRefresh
 New-PowershellScriptShortcut -Path .\RefreshNetDrive.PS1 -LinkFilename 'Netzlaufwerk-Verbindung wiederherstellen' -Description 'Stellt die Verbindung zu einem Netzlaufwerk wieder her.' -Folder (Get-DesktopFolder -CurrentUser)
 ```
